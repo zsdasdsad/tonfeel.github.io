@@ -14236,6 +14236,27 @@ async function probeInitAt(baseUrl, timeoutMs = 6500) {
   const startParam = getTgStartParam();
   const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
   const tm = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+  try {
+    const resp = await fetch(clean + "/api/init", {
+      method: "POST",
+      cache: "no-store",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify({ initData, start_param: startParam }),
+      signal: ctrl ? ctrl.signal : undefined,
+    });
+    let data = {};
+    try { data = await resp.json(); } catch(_) {}
+    if (resp.status === 401 || resp.status === 403) {
+      const err = new Error((data && (data.error || data.message)) || "Откройте приложение внутри Telegram");
+      err.fatalAuth = true;
+      throw err;
+    }
+    if (!resp.ok) throw new Error((data && (data.error || data.message)) || ("HTTP " + resp.status));
+    if (data && data.ok === false) throw new Error(data.error || "bad_response");
+    return { base: clean, data };
+  } finally {
+    if (tm) clearTimeout(tm);
+  }
 }
 
 function raceFirstSuccess(promises) {
