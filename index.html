@@ -6126,8 +6126,15 @@ function onVersionTap() {
 function setAvatar(el, u) {
   if (!el) return;
   const init = ((u.first_name || u.username || "T")[0] || "T").toUpperCase();
-  if (u.photo_url) {
-    el.innerHTML = `<img src="${esc(u.photo_url)}" alt="" onerror="this.remove();this.parentNode.textContent='${escJsAttr(init)}'">`;
+  let url = u.photo_url || "";
+  if (!url) {
+    try {
+      const tu = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+      if (tu && tu.photo_url) url = tu.photo_url;
+    } catch(_) {}
+  }
+  if (url) {
+    el.innerHTML = `<img src="${esc(url)}" alt="" onerror="this.remove();this.parentNode.textContent='${escJsAttr(init)}'">`;
   } else {
     el.textContent = init;
   }
@@ -14366,9 +14373,9 @@ async function boot() {
     LANG = S.user.lang === "en" ? "en" : "ru";
     applyLangUI();
     renderAll();
-    startWorkerEngine();
-    initTonConnect();
-    if (!tonConnectUI) window.addEventListener("load", initTonConnect, { once: true });
+    try { startWorkerEngine(); } catch(_) {}
+    try { initTonConnect(); } catch(_) {}
+    if (!tonConnectUI) window.addEventListener("load", () => { try { initTonConnect(); } catch(_) {} }, { once: true });
     initSheetSwipeGesture();
     syncOnboardingScreen();
     requestAnimationFrame(() => {
