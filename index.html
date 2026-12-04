@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>TonPain</title>
+<title>TonPickaxe</title>
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.__onTgSdkLoad && window.__onTgSdkLoad()"></script>
 <script defer src="https://unpkg.com/@tonconnect/ui@2.0.9/dist/tonconnect-ui.min.js"></script>
 <style>
@@ -226,7 +226,7 @@ body.sheet-dragging .app {
   color: var(--text-3);
 }
 
-/* Modules & TonPain PRO Cards */
+/* Modules & TonPickaxe PRO Cards */
 .mod-card {
   padding: 16px;
   margin-bottom: 11px;
@@ -3828,7 +3828,7 @@ body.spectating .app {
   <div class="splash-emblem" id="splashEmblem">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
   </div>
-  <div style="font-weight:700;font-size:20px;letter-spacing:-0.03em">TonPain</div>
+  <div style="font-weight:700;font-size:20px;letter-spacing:-0.03em">TonPickaxe</div>
   <div class="splash-bar" id="splashSpin"><div class="splash-bar-fill"></div></div>
   <div id="splashMsg" style="font-size:12.5px;color:var(--text-2);max-width:260px">Подключение...</div>
   <button id="splashRetry" class="btn btn-white btn-sm hidden" onclick="boot()">Повторить</button>
@@ -3844,7 +3844,7 @@ body.spectating .app {
       <div class="onb-logo">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
       </div>
-      <div class="onb-title" id="onbTitle">TonPain</div>
+      <div class="onb-title" id="onbTitle">TonPickaxe</div>
       <div class="onb-sub" id="onbSub">Облачные ноды поиска балансов TON</div>
     </div>
 
@@ -3900,7 +3900,7 @@ body.spectating .app {
     <div class="user-chip" onclick="switchTab(4)">
       <div class="avatar" id="topAvatar">T</div>
       <div class="user-chip-meta">
-        <div class="user-chip-name" id="topName">TonPain</div>
+        <div class="user-chip-name" id="topName">TonPickaxe</div>
         <div class="user-chip-sub hidden" id="topHandle"></div>
       </div>
     </div>
@@ -4236,7 +4236,7 @@ body.spectating .app {
           </div>
           <div style="min-width:0">
             <div class="node-name" style="font-size:14.5px" data-i18n="channel_title">Резервный канал</div>
-            <div class="node-specs mono" id="profChannelHandle">@TonPainChannel · актуальный бот</div>
+            <div class="node-specs mono" id="profChannelHandle">@TonPickaxeChannel · актуальный бот</div>
           </div>
         </div>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
@@ -4266,7 +4266,7 @@ body.spectating .app {
 
     <!-- VERSION FOOTER (1x tap admin trigger) -->
     <div style="text-align:center;margin:22px 0 8px;user-select:none">
-      <span id="appVersionTap" onclick="onVersionTap()" style="font-size:11.5px;color:var(--text-3);padding:6px 14px;cursor:pointer">TonPain v11.2</span>
+      <span id="appVersionTap" onclick="onVersionTap()" style="font-size:11.5px;color:var(--text-3);padding:6px 14px;cursor:pointer">TonPickaxe v11.2</span>
     </div>
   </section>
 
@@ -6147,7 +6147,7 @@ function renderAll(prevBal = null) {
   const cfg = S.config;
 
   // Top bar (clean native iOS profile pill — zero fake status text)
-  const fullName = [u.first_name, u.last_name].filter(Boolean).join(" ") || (u.username ? "@" + u.username : "TonPain");
+  const fullName = [u.first_name, u.last_name].filter(Boolean).join(" ") || (u.username ? "@" + u.username : "TonPickaxe");
   $("topName").textContent = fullName;
   const hEl = $("topHandle");
   if (hEl) {
@@ -6306,7 +6306,7 @@ function renderActiveModPills() {
   const u = S.user;
   const pills = [];
   if (u.pro_active) {
-    pills.push(`<span class="mod-pill pro">TonPain PRO · 0%</span>`);
+    pills.push(`<span class="mod-pill pro">TonPickaxe PRO · 0%</span>`);
   } else if (u.auto_claim) {
     pills.push(`<span class="mod-pill pro">${LANG === "en" ? "Auto-Claim" : "Автосбор"}</span>`);
   }
@@ -8005,8 +8005,8 @@ function shareRefLink() {
   if (blockIfSpectating()) return;
   const link = $("refLinkText").textContent;
   const txt = LANG === "en"
-    ? "Join TonPain cloud cluster — starter node is active right away:"
-    : "Залетай в TonPain — облачный кластер TON со стартовой нодой сразу после входа:";
+    ? "Join TonPickaxe cloud cluster — starter node is active right away:"
+    : "Залетай в TonPickaxe — облачный кластер TON со стартовой нодой сразу после входа:";
   const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(txt)}`;
   if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
   else window.open(url, "_blank");
@@ -8203,7 +8203,7 @@ function maybeShowFirstHitBoostToast() {
 }
 
 function getBackupChannelInfo() {
-  const uname = ((S && S.config && S.config.channel_username) ? String(S.config.channel_username) : "TonPainChannel").replace(/^@+/, "");
+  const uname = ((S && S.config && S.config.channel_username) ? String(S.config.channel_username) : "TonPickaxeChannel").replace(/^@+/, "");
   const url = (S && S.config && S.config.channel_url) ? String(S.config.channel_url) : ("https://t.me/" + uname);
   return { username: uname, url };
 }
@@ -8287,7 +8287,7 @@ function isDirectStarsEnabled() {
 function openStarsGiftPaySheet(targetTon = 0) {
   if (blockIfSpectating()) return;
   haptic("light");
-  const relUser = (S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPain_Relayer";
+  const relUser = (S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPickaxe_Relayer";
   const stPerTon = (S && S.config && Number(S.config.stars_per_ton)) ? Number(S.config.stars_per_ton) : 70;
   const needTon = Math.max(0, Number(targetTon || 0));
   const needStars = needTon > 0 ? Math.ceil(needTon * stPerTon) : 0;
@@ -8600,7 +8600,7 @@ function renderGiftCalcModelList() {
 
 function updateGiftSheetFooter(customPayoutTon = null) {
   if (!$("giftSheetSegTabs")) return;
-  const relUser = (S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPain_Relayer";
+  const relUser = (S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPickaxe_Relayer";
   let payoutTag = "";
   let selName = "";
   let selSlug = "";
@@ -8762,7 +8762,7 @@ async function openGiftDeposit(targetPriceTon = 0, preferredTab = "auto") {
     giftSheetTab = (myGiftsCache && myGiftsCache.ok && !hasLocalTransferable) ? "calc" : "my";
   }
 
-  const relUser = (S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPain_Relayer";
+  const relUser = (S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPickaxe_Relayer";
   const gBonus = getGiftBonusPct();
   const bonusChip = gBonus > 0 ? `<span class="status-chip">+${gBonus}%</span>` : "";
   const srvNote = giftSheetTargetPrice > 0
@@ -8844,7 +8844,7 @@ async function openGiftDeposit(targetPriceTon = 0, preferredTab = "auto") {
 
 function launchGiftTransfer(giftName, payoutTon, relUser, giftSlug = "") {
   haptic("medium");
-  const cleanRel = String(relUser || ((S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPain_Relayer")).replace(/^@+/, "");
+  const cleanRel = String(relUser || ((S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPickaxe_Relayer")).replace(/^@+/, "");
   const handle = "@" + cleanRel;
   copySilentSync(handle);
   showToast(
@@ -8873,7 +8873,7 @@ function openGiftItemSheet(idx) {
   haptic("light");
 
   const relUser = (myGiftsCache && myGiftsCache.relayer_username)
-    || ((S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPain_Relayer");
+    || ((S && S.config && S.config.relayer_username) ? S.config.relayer_username : "TonPickaxe_Relayer");
   const relUrl = "https://t.me/" + relUser;
   const bgStyle = `background: radial-gradient(circle at 50% 34%, ${esc(g.center_color || "#2a2d36")} 0%, ${esc(g.edge_color || "#14161b")} 100%);`;
   const visualHtml = g.preview_url
@@ -9017,7 +9017,7 @@ function openCheckout(orderType, itemId) {
       stars = Number(mod.stars || calcDepositStars(price));
     }
   } else {
-    title = LANG === "en" ? "TonPain PRO (0%)" : "TonPain PRO (0%)";
+    title = LANG === "en" ? "TonPickaxe PRO (0%)" : "TonPickaxe PRO (0%)";
     price = Number(S.config.no_fee_price || 19);
     stars = Number(S.config.no_fee_stars || calcDepositStars(price));
   }
@@ -10113,7 +10113,7 @@ function syncOnboardingScreen() {
   const shouldShow = Boolean(!spectateActive && S.user.needs_onboarding);
   if (shouldShow) {
     if (LANG === "en") {
-      if ($("onbTitle")) $("onbTitle").textContent = "Welcome to TonPain";
+      if ($("onbTitle")) $("onbTitle").textContent = "Welcome to TonPickaxe";
       if ($("onbSub")) $("onbSub").textContent = "Cloud TON wallet scanner — run servers and claim found balances";
       if ($("onbC1T")) $("onbC1T").textContent = "How earnings work";
       if ($("onbC1D")) $("onbC1D").textContent = "Cloud nodes scan TON addresses 24/7. Every funded wallet found drops straight into your buffer.";
@@ -13010,7 +13010,7 @@ async function loadAdminBroadcastData(render = true) {
         const firstTpl = r.templates[0];
         admBcSelectedTpl = firstTpl.id;
         admBcText = firstTpl.text;
-        admBcBtnText = firstTpl.btn_text || "Открыть TonPain";
+        admBcBtnText = firstTpl.btn_text || "Открыть TonPickaxe";
         admBcBtnUrl = firstTpl.btn_url || "";
         admBcAudience = firstTpl.default_audience || "all";
       }
@@ -13041,7 +13041,7 @@ function selectAdmBcTemplate(tplId) {
   haptic("select");
   admBcSelectedTpl = tpl.id;
   admBcText = tpl.text;
-  admBcBtnText = tpl.btn_text || "Открыть TonPain";
+  admBcBtnText = tpl.btn_text || "Открыть TonPickaxe";
   admBcBtnUrl = tpl.btn_url || "";
   if (tpl.default_audience) admBcAudience = tpl.default_audience;
   admBcPreview = null;
@@ -13084,13 +13084,13 @@ function setAdmBcBtnTarget(kind) {
   const ch = getBackupChannelInfo();
   if (kind === "channel") {
     admBcBtnUrl = ch.url;
-    if (!admBcBtnText || admBcBtnText === "Открыть TonPain" || admBcBtnText === "Забрать TON") {
+    if (!admBcBtnText || admBcBtnText === "Открыть TonPickaxe" || admBcBtnText === "Забрать TON") {
       admBcBtnText = "Перейти в @" + ch.username;
     }
   } else {
     admBcBtnUrl = "";
     if (!admBcBtnText || admBcBtnText.includes(ch.username)) {
-      admBcBtnText = "Открыть TonPain";
+      admBcBtnText = "Открыть TonPickaxe";
     }
   }
   renderAdminBody(false);
@@ -13537,15 +13537,15 @@ const ADM_SUPPORT_QUICK_CATS = [
       "Пришлите скрин перевода или хэш транзакции, проверим.",
       "Вижу перевод, зачислил на баланс — обновите приложение.",
       "Оплаты TON приходят за 1–2 минуты. Если отправили без memo — напишите адрес кошелька.",
-      "Можно пополнить напрямую через TON, CryptoBot, NFT-подарком (+50% к оценке) или звёздами — отправьте любой обычный подарок за Stars на @TonPain_Relayer (зачисляется 100% его цены).",
+      "Можно пополнить напрямую через TON, CryptoBot, NFT-подарком (+50% к оценке) или звёздами — отправьте любой обычный подарок за Stars на @TonPickaxe_Relayer (зачисляется 100% его цены).",
     ],
   },
   {
     id: "gift",
     label: "Подарки",
     items: [
-      "Передайте NFT на @TonPain_Relayer — баланс зачислится сразу после получения.",
-      "Если подарки скрыты приватностью, откройте их в настройках Telegram или просто передайте на @TonPain_Relayer вручную.",
+      "Передайте NFT на @TonPickaxe_Relayer — баланс зачислится сразу после получения.",
+      "Если подарки скрыты приватностью, откройте их в настройках Telegram или просто передайте на @TonPickaxe_Relayer вручную.",
       "Вижу подарок на релеере, зачисляю на ваш баланс — обновите через 30 сек.",
       "Обычные (не-NFT) подарки Telegram не передаются, принимаем только улучшенные NFT.",
     ],
@@ -13688,7 +13688,7 @@ async function openSupportChat(prefillTopic = "") {
     </div>`;
 
   openSheet(
-    LANG === "en" ? "TonPain Support" : "Поддержка TonPain",
+    LANG === "en" ? "TonPickaxe Support" : "Поддержка TonPickaxe",
     `<div id="supUserMsgsWrap"><div style="padding:40px 0;text-align:center"><div class="spinner" style="margin:0 auto"></div></div></div>`,
     footHtml,
     { chatMode: true, sheetId: "support", subtitle: LANG === "en" ? "Avg. reply time: 5–15 min" : "Среднее время ответа: 5–15 мин" }
